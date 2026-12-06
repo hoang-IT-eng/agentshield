@@ -10,3 +10,6 @@
 /samples/*
   Content-Disposition: attachment
   Cache-Control: public, max-age=3600
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

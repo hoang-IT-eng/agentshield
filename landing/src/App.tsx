@@ -1,62 +1,51 @@
-import { useState } from 'react';
-import { ArchitectureSection } from './components/ArchitectureSection';
-import { BenchmarkSection } from './components/BenchmarkSection';
+import { useEffect, useState } from 'react';
+import { Bench } from './components/Bench';
 import { Footer } from './components/Footer';
-import { Hero } from './components/Hero';
+import { Intercept } from './components/Intercept';
 import { Navbar } from './components/Navbar';
-import { QuickstartSection } from './components/QuickstartSection';
-import { SampleLabSection } from './components/SampleLabSection';
-import { type Lang } from './data/content';
+import { Quickstart } from './components/Quickstart';
+import { Specimens } from './components/Specimens';
+import { COPY, type Lang } from './data/copy';
+import { usePrefersReducedMotion } from './hooks/motion';
 
 export function App() {
   const [lang, setLang] = useState<Lang>('en');
+  const reduced = usePrefersReducedMotion();
+  const t = COPY[lang];
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
-  const isHomeRoute = pathname === '/' || pathname === '/index.html';
+  const isHome = pathname === '/' || pathname === '/index.html';
 
-  if (!isHomeRoute) {
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  if (!isHome) {
     return (
-      <div className="min-h-screen">
-        <Navbar lang={lang} onToggleLang={setLang} />
-        <main className="mx-auto max-w-2xl px-4 py-24 sm:px-6">
-          <div className="border-y border-[var(--rule-strong)] py-10">
-            <p className="font-mono text-xs text-[var(--ink-muted)]">
-              HTTP 404 · {pathname}
-            </p>
-            <h1 className="mt-3 font-display text-3xl font-semibold text-[var(--ink)] sm:text-4xl">
-              {lang === 'en'
-                ? 'This specimen route was not found in the archive.'
-                : 'Không tìm thấy đường dẫn này trong tài liệu AgentShield.'}
-            </h1>
-            <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">
-              {lang === 'en'
-                ? 'Return to the main monograph to inspect L1–L5 defenses, IPI-Bench empirical tables, MCP plugin configs, and sample attack files.'
-                : 'Quay về trang chính để xem kiến trúc L1–L5, số liệu IPI-Bench, cấu hình MCP Plugin và các mẫu tấn công thực tế.'}
-            </p>
-            <a
-              href="/"
-              className="mt-6 inline-flex items-center rounded-md bg-[var(--accent-shield)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-shield-hover)]"
-            >
-              {lang === 'en' ? 'Return Home' : 'Về Trang Chủ'}
-            </a>
-          </div>
+      <>
+        <Navbar t={t} lang={lang} onLang={setLang} />
+        <main className="nf">
+          <p className="nf-path">404 · {pathname}</p>
+          <h1 className="sec-h">{t.notFound.title}</h1>
+          <p className="links">
+            <a href="/">{t.notFound.back} →</a>
+          </p>
         </main>
-        <Footer lang={lang} />
-      </div>
+        <Footer t={t} />
+      </>
     );
   }
 
   return (
-    <div className="min-h-screen">
-      <Navbar lang={lang} onToggleLang={setLang} />
+    <>
+      <Navbar t={t} lang={lang} onLang={setLang} />
       <main>
-        <Hero lang={lang} />
-        <ArchitectureSection lang={lang} />
-        <BenchmarkSection lang={lang} />
-        <QuickstartSection lang={lang} />
-        <SampleLabSection lang={lang} />
+        <Intercept t={t} reduced={reduced} />
+        <Bench t={t} reduced={reduced} />
+        <Quickstart t={t} />
+        <Specimens t={t} lang={lang} />
       </main>
-      <Footer lang={lang} />
-    </div>
+      <Footer t={t} />
+    </>
   );
 }
 
