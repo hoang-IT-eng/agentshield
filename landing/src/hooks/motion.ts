@@ -72,57 +72,161 @@ export function useFloodGeometry(
   }, [stageRef, srcRef, geoRef, enabled, shrink]);
 }
 
+const smooth = (p: number) => p * p * (3 - 2 * p);
+
+interface WipeItem {
+  el: HTMLElement;
+  mode: string;
+  doc: boolean;
+  covers: HTMLElement[];
+  lines: HTMLElement[];
+  w: number;
+  h: number;
+  secH: number;
+  last: number;
+}
+
 /**
- * One-shot reveal for [data-seam] / [data-rise] elements. Adds `is-on` when the
- * element's top enters the lower part of the viewport (animation then plays once
- * in CSS), or `is-on is-done` when it is already above the fold at load, so
- * nothing replays or stays hidden after a reload mid-page. Without the
- * `js-seams` class (reduced motion / no JS) the CSS leaves everything static.
+ * Scroll-scrubbed section boundaries. Every [data-wipe] section holds a .sw
+ * overlay (see Wipe.tsx); its progress is a pure function of where the section
+ * top sits in the viewport, so there is no timing, nothing to replay, and an
+ * anchor jump or a reload mid-page lands in the right state. Also scrubs the
+ * rows of [data-rise] lists. Only transform and opacity are written.
  */
-export function useSeams(enabled: boolean) {
+export function useWipes(enabled: boolean) {
   useLayoutEffect(() => {
-    const root = document.documentElement;
     if (!enabled) return;
-    root.classList.add('js-seams');
-    const els = [...document.querySelectorAll<HTMLElement>('[data-seam], [data-rise]')];
-    const pending = new Set<HTMLElement>();
-    const settle = (el: HTMLElement, done: boolean) => {
-      el.classList.add('is-on');
-      if (done) el.classList.add('is-done');
-      pending.delete(el);
-      io.unobserve(el);
-    };
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) settle(e.target as HTMLElement, false);
-      },
-      { rootMargin: '0px 0px -18% 0px' },
-    );
-    for (const el of els) {
-      if (el.getBoundingClientRect().top < 0) settle(el, true);
-      else {
-        pending.add(el);
-        io.observe(el);
+    const root = document.documentElement;
+    root.classList.add('js-wipes');
+    const items: WipeItem[] = [...document.querySelectorAll<HTMLElement>('[data-wipe]')].map((el) => {
+      const sw = el.querySelector<HTMLElement>(':scope > .sw')!;
+      return {
+        el,
+        mode: el.dataset.wipe ?? 'ltr',
+        doc: el.dataset.wipeEnd === 'doc',
+        covers: [...sw.querySelectorAll<HTMLElement>('.sw-c')],
+        lines: [...sw.querySelectorAll<HTMLElement>('.sw-l')],
+        w: 0,
+        h: 0,
+        secH: 0,
+        last: -1,
+      };
+    });
+    const swOf = (it: WipeItem) => it.el.querySelector<HTMLElement>(':scope > .sw')!;
+    const rowLists = [...document.querySelectorAll<HTMLElement>('[data-rise]')].map((list) => ({
+      list,
+      rows: [...list.children] as HTMLElement[],
+      last: '',
+    }));
+
+    const measure = () => {
+      for (const it of items) {
+        const sw = swOf(it);
+        it.w = sw.offsetWidth;
+        it.h = sw.offsetHeight;
+        it.secH = it.el.offsetHeight;
+        it.last = -1;
       }
-    }
-    // A jump (anchor link, reload with restored scroll) can carry the viewport past an
-    // element without it ever intersecting; mark those as already played so nothing
-    // stays hidden when the reader scrolls back up.
+    };
+
+    const apply = () => {
+      const vh = window.innerHeight;
+      // reads first, writes after
+      const tops = items.map((it) => it.el.getBoundingClientRect().top);
+      const rowTops = rowLists.map((r) => ({ lt: r.list.getBoundingClientRect().top, lb: r.list.getBoundingClientRect().bottom, tops: [] as number[] }));
+      rowLists.forEach((r, i) => {
+        if (rowTops[i].lt < vh * 1.05 && rowTops[i].lb > -vh * 0.2) rowTops[i].tops = r.rows.map((row) => row.getBoundingClientRect().top);
+      });
+
+      items.forEach((it, i) => {
+        const top = tops[i];
+        const start = it.doc ? vh : vh * 0.97;
+        const end = it.doc ? Math.max(vh - it.secH, vh * 0.3) + 1 : vh * 0.3;
+        const p = clamp01((start - top) / (start - end));
+        const key = it.mode === 'up' ? Math.round(p * 1000) + (vh - top) * 1e-3 : Math.round(p * 1000);
+        if (key === it.last) return;
+        it.last = key;
+        const e = smooth(p);
+        const done = e >= 0.999;
+        const idle = e <= 0.001;
+        const lineAlpha = idle || done ? 0 : clamp01(e / 0.08) * (1 - clamp01((e - 0.92) / 0.08));
+        const { w, h } = it;
+        const [c1, c2] = it.covers;
+        const [l1, l2] = it.lines;
+        const cov = (c: HTMLElement | undefined, t: string, hide: boolean) => {
+          if (!c) return;
+          c.style.transform = t;
+          c.style.visibility = hide ? 'hidden' : 'visible';
+        };
+        const lin = (l: HTMLElement | undefined, x: number, y: number) => {
+          if (!l) return;
+          l.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+          l.style.opacity = String(lineAlpha);
+        };
+        if (it.mode === 'ltr') {
+          cov(c1, `scaleX(${Math.max(1 - e, 0.0001)})`, done);
+          lin(l1, e * w, 0);
+        } else if (it.mode === 'rtl') {
+          cov(c1, `scaleX(${Math.max(1 - e, 0.0001)})`, done);
+          lin(l1, (1 - e) * w, 0);
+        } else if (it.mode === 'center') {
+          const half = (w / 2) * (1 - e);
+          cov(c1, `scaleX(${Math.max(1 - e, 0.0001)})`, done);
+          cov(c2, `scaleX(${Math.max(1 - e, 0.0001)})`, done);
+          lin(l1, half, 0);
+          lin(l2, w - half, 0);
+        } else {
+          // up: the line rises from the bottom of the viewport to the section top
+          const b = Math.max((vh - top) * (1 - p), 0);
+          cov(c1, `scaleY(${Math.min(Math.max(b / Math.max(h, 1), 0.0001), 1)})`, done || idle);
+          lin(l1, 0, Math.min(b, h));
+        }
+      });
+
+      rowLists.forEach((r, i) => {
+        const tops2 = rowTops[i].tops;
+        if (!tops2.length) return;
+        const q = tops2.map((t) => clamp01((vh * 0.98 - t) / (vh * 0.2)));
+        const key = q.map((v) => Math.round(v * 100)).join(',');
+        if (key === r.last) return;
+        r.last = key;
+        r.rows.forEach((row, k) => {
+          const v = smooth(q[k]);
+          row.style.opacity = String(v);
+          row.style.transform = `translate3d(0, ${((1 - v) * 18).toFixed(1)}px, 0)`;
+        });
+      });
+    };
+
     let raf = 0;
-    const sweep = () => {
-      raf = 0;
-      for (const el of pending) if (el.getBoundingClientRect().bottom < 0) settle(el, true);
-    };
     const onScroll = () => {
-      if (!raf && pending.size) raf = requestAnimationFrame(sweep);
+      if (!raf)
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          apply();
+        });
     };
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+    measure();
+    apply();
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+    const ro = new ResizeObserver(onResize);
+    for (const it of items) ro.observe(swOf(it));
+    void document.fonts?.ready.then(onResize);
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
       if (raf) cancelAnimationFrame(raf);
-      io.disconnect();
-      root.classList.remove('js-seams');
-      for (const el of els) el.classList.remove('is-on', 'is-done');
+      ro.disconnect();
+      root.classList.remove('js-wipes');
+      for (const it of items) {
+        for (const n of [...it.covers, ...it.lines]) n.removeAttribute('style');
+      }
+      for (const r of rowLists) for (const row of r.rows) row.removeAttribute('style');
     };
   }, [enabled]);
 }

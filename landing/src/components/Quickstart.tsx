@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from '../config';
+import { Wipe } from './Wipe';
 import type { Copy } from '../data/copy';
 
 const README = `${SITE_CONFIG.GITHUB_REPO_URL}#readme`;
@@ -50,7 +51,8 @@ export function Quickstart({ t }: { t: Copy }) {
     SITE_CONFIG.PLUGIN_DOCS_URL,
   ];
   return (
-    <section id="quickstart" className="qs" aria-labelledby="qs-h" data-seam>
+    <section id="quickstart" className="qs" aria-labelledby="qs-h" data-wipe="rtl">
+      <Wipe mode="rtl" bg="var(--bone)" />
       <div className="wrap">
         <h2 id="qs-h" className="sec-h">
           {t.qs.title}
@@ -99,7 +101,8 @@ export function Quickstart({ t }: { t: Copy }) {
           ))}
         </ul>
 
-        <div className="qs-two" data-seam="amber">
+        <div className="qs-two" data-wipe="center">
+          <Wipe mode="center" bg="#10120f" tone="amber" />
           <div>
             <h3 className="qs-sub">{t.qs.policyTitle}</h3>
             <p className="qs-p">{t.qs.policyLead}</p>

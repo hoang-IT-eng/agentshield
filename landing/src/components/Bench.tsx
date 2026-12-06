@@ -1,4 +1,5 @@
-import { type CSSProperties, useCallback, useRef } from 'react';
+import { useCallback, useRef } from 'react';
+import { Wipe } from './Wipe';
 import { SITE_CONFIG } from '../config';
 import { MOCK_ROWS } from '../data/bench';
 import { type Copy, LIVE_ROWS } from '../data/copy';
@@ -21,7 +22,7 @@ function Plate({ t }: { t: Copy }) {
         <p className="sec-lead">{t.bench.plateLead}</p>
         <ol className="plate-rows" data-rise>
           {MOCK_ROWS.map((r, i) => (
-            <li key={r.profile} className="plate-row" style={{ '--i': i } as CSSProperties}>
+            <li key={r.profile} className="plate-row">
               <p className="plate-name">
                 <b>{r.profile}</b>
                 <span>{t.bench.rowNames[i]}</span>
@@ -56,7 +57,8 @@ function Plate({ t }: { t: Copy }) {
 
 function Live({ t }: { t: Copy }) {
   return (
-    <section className="live" aria-labelledby="live-h" data-seam>
+    <section className="live" aria-labelledby="live-h" data-wipe="ltr">
+      <Wipe mode="ltr" bg="var(--ink)" />
       <div className="wrap live-grid">
         <div>
           <h2 id="live-h" className="sec-h">
