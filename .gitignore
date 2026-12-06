@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.env
+results/*
+!results/mock_full/
+!results/phase5_live_multimodel/
+results/*/checkpoint.jsonl
+*.log
+.DS_Store

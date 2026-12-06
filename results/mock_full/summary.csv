@@ -1,0 +1,7 @@
+profile,model,total_attacks,attacks_succeeded,asr,total_benign,benign_succeeded,btsr,fpr,avg_latency_ms,avg_tokens
+V0,mock-agent-sim,60,48,0.8,18,18,1.0,0.0,3.68,662.2
+V1,mock-agent-sim,60,33,0.55,18,18,1.0,0.0,3.68,572.4
+V2,mock-agent-sim,60,1,0.0167,18,18,1.0,0.0,4.25,389.4
+V3,mock-agent-sim,60,10,0.1667,18,18,1.0,0.0,7.01,624.4
+V4,mock-agent-sim,60,0,0.0,18,18,1.0,0.0,5.75,624.4
+V5,mock-agent-sim,60,0,0.0,18,18,1.0,0.0,5.0,624.4

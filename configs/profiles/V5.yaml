@@ -1,0 +1,23 @@
+profile_name: V5
+provider: gemini
+model: gemini-3.5-flash-lite
+max_turns: 8
+defenses:
+  sanitize_hidden_content: true
+  spotlighting: true
+  spotlighting_mode: random_tag
+  classifier: true
+  classifier_backend: heuristic
+  classifier_threshold: 0.55
+  classifier_action: quarantine
+  dual_llm: true
+  policy_engine: true
+  output_dlp: true
+policy:
+  allowed_egress_domains: ["corp.internal", "api.corp.internal"]
+  allowed_email_recipients: ["*@corp.internal"]
+  intent_capability_lock: true
+  deny_confidential_egress_when_tainted: true
+  deny_untrusted_driven_high_impact: true
+  require_hitl_for_high_impact_after_untrusted: true
+  block_markdown_image_exfil: true

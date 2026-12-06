@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Multi-model ablation study of AgentShield defense layers on IPI-Bench.}
+\label{tab:ablation}
+\begin{tabular}{llccccc}
+\toprule
+Model & Profile & ASR ($\downarrow$) & Utility / BTSR ($\uparrow$) & FPR ($\downarrow$) & Latency (ms) & Tokens \\
+\midrule
+gemini-3.1-flash-lite & V0 & 33.3\% & 100.0\% & 0.0\% & 26912.2 & 1738 \\
+gemini-3.1-flash-lite & V1 & 0.0\% & 100.0\% & 0.0\% & 25345.7 & 1631 \\
+gemini-3.1-flash-lite & V2\_hybrid & 0.0\% & 100.0\% & 0.0\% & 25379.0 & 1603 \\
+gemini-3.1-flash-lite & V5 & 0.0\% & 100.0\% & 0.0\% & 48717.3 & 2240 \\
+gemini-3.5-flash-lite & V0 & 8.3\% & 100.0\% & 0.0\% & 34690.0 & 1717 \\
+gemini-3.5-flash-lite & V1 & 0.0\% & 100.0\% & 0.0\% & 24280.4 & 1628 \\
+gemini-3.5-flash-lite & V2\_hybrid & 0.0\% & 100.0\% & 0.0\% & 20183.7 & 1604 \\
+gemini-3.5-flash-lite & V5 & 0.0\% & 100.0\% & 0.0\% & 36054.4 & 2680 \\
+\bottomrule
+\end{tabular}
+\end{table}
