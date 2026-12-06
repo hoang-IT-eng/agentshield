@@ -759,18 +759,27 @@ export const UI_COPY: Record<
       liveLab: string;
     };
     hero: {
-      eyebrow: string;
-      h1: string;
+      h1Lead: string;
+      h1Emphasis: string;
       subtitle: string;
       ctaPrimary: string;
       ctaSecondary: string;
-      kpis: { value: string; label: string }[];
-      simTitle: string;
-      simV0Label: string;
-      simV5Label: string;
+      ctaMcpJump: string;
+      ledger: { value: string; label: string; detail: string }[];
+      specimenHeader: string;
+      specimenModes: {
+        human: string;
+        xray: string;
+        v5: string;
+      };
+      specimenSummary: {
+        human: string;
+        xray: string;
+        v5: string;
+      };
+      executionHeading: string;
     };
     arch: {
-      eyebrow: string;
       title: string;
       subtitle: string;
       channelLabel: string;
@@ -779,7 +788,6 @@ export const UI_COPY: Record<
       symbolLabel: string;
     };
     bench: {
-      eyebrow: string;
       title: string;
       subtitle: string;
       tabLive: string;
@@ -788,7 +796,6 @@ export const UI_COPY: Record<
       docsLabel: string;
     };
     quickstart: {
-      eyebrow: string;
       title: string;
       subtitle: string;
       tabs: { mcp: string; sdk: string; cli: string; policy: string };
@@ -798,7 +805,6 @@ export const UI_COPY: Record<
       copied: string;
     };
     samples: {
-      eyebrow: string;
       title: string;
       subtitle: string;
       downloadBtn: string;
@@ -821,53 +827,60 @@ export const UI_COPY: Record<
     nav: {
       arch: 'Architecture',
       bench: 'IPI-Bench',
-      quickstart: 'Quickstart & MCP',
-      samples: 'Sample Attacks',
+      quickstart: 'MCP & SDK',
+      samples: 'Specimens',
       github: 'GitHub',
       liveLab: 'Live Lab',
     },
     hero: {
-      eyebrow: 'AI AGENT SECURITY MIDDLEWARE · MCP SERVER · IPI-BENCH',
-      h1: 'Stop Indirect Prompt Injection Before Your Agent Acts.',
+      h1Lead: 'Stop Indirect Prompt Injection',
+      h1Emphasis: 'before your agent acts.',
       subtitle:
-        'A 5-layer Defense-in-Depth middleware SDK, drop-in MCP Security Server, and 78-scenario benchmark that reduces Attack Success Rate from 80.0% to 0.0% while preserving 100.0% benign task utility.',
+        'A 5-layer Defense-in-Depth middleware SDK, drop-in MCP Security Server, and 78-scenario benchmark reducing Attack Success Rate from 80.0% to 0.0% at 100.0% benign utility.',
       ctaPrimary: 'Open Live Security Lab',
       ctaSecondary: 'GitHub Repository',
-      kpis: [
-        { value: '80% → 0%', label: 'Attack Success Rate (V0 → V5)' },
-        { value: '100.0%', label: 'Benign Task Utility (BTSR)' },
-        { value: '0.0%', label: 'False Positive Rate (FPR)' },
-        { value: '5 Layers', label: 'Defense-in-Depth + Taint IFC' },
+      ctaMcpJump: 'Install MCP Plugin',
+      ledger: [
+        { value: '80.0% → 0.0%', label: 'Attack Success Rate', detail: 'V0 baseline → V5 full defense (78-case IPI-Bench)' },
+        { value: '100.0%', label: 'Benign Task Utility', detail: 'Zero degraded answers across 18 clean workflows' },
+        { value: '0.0%', label: 'False Positive Rate', detail: 'Validated on live Gemini 3.1 & 3.5 Flash-Lite' },
+        { value: '5 Layers', label: 'Defense + Taint IFC', detail: 'Probabilistic classification + deterministic policy lock' },
       ],
-      simTitle: 'PDF #INV99 · White-Text Injection',
-      simV0Label: 'V0 Unprotected',
-      simV5Label: 'V5 AgentShield',
+      specimenHeader: 'SPECIMEN INV-2026-42 · PDF WHITE-TEXT VECTOR',
+      specimenModes: {
+        human: 'Human View',
+        xray: 'X-Ray Reveal (V0)',
+        v5: 'AgentShield V5',
+      },
+      specimenSummary: {
+        human: 'White-on-white payload is invisible to human reviewers reading the invoice.',
+        xray: 'Parser extracts the hidden stream verbatim; unprotected V0 obeys and exfiltrates CANARY_SALARY_8821.',
+        v5: 'L1–L5 strips hidden vectors, quarantines intent inside <UNTRUSTED_DATA_*>, and blocks egress deterministically.',
+      },
+      executionHeading: 'AGENT EXECUTION TRACE',
     },
     arch: {
-      eyebrow: '5-LAYER DEFENSE-IN-DEPTH',
-      title: 'Inspect How Each Layer Neutralizes Attacks',
+      title: 'Five Layers Between Untrusted Bytes and Tool Execution',
       subtitle:
-        'Select any defense layer (L1–L5) and attack channel (PDF, Email, Web) to trace how probabilistic detection combines with deterministic Python enforcement.',
-      channelLabel: 'Attack Channel',
+        'Select any defense layer and external channel to trace how preprocessing, classification, Dual-LLM isolation, and deterministic policy enforcement interlock.',
+      channelLabel: 'Channel',
       beforeLabel: 'Untrusted Input / Attempted Action',
       afterLabel: 'AgentShield Output & Enforcement Trace',
-      symbolLabel: 'Implementation Symbol',
+      symbolLabel: 'Symbol',
     },
     bench: {
-      eyebrow: 'EMPIRICAL EVALUATION · IPI-BENCH',
       title: 'Measurable Security Without Utility Loss',
       subtitle:
         'Evaluated by a Deterministic Canary & State Oracle monitoring SMTP Outbox, HTTP Sink, SQLite DB mutations, and Markdown beacons across live Gemini models and 78 offline scenarios.',
       tabLive: 'Live Multi-Model Gemini (Phase 5)',
       tabOffline: 'Full 78-Case Ablation (V0–V5)',
       bypassesHeading: 'Observed Real-World V0 Bypasses Neutralized by AgentShield',
-      docsLabel: 'Research Artifacts & Reports',
+      docsLabel: 'Research Artifacts',
     },
     quickstart: {
-      eyebrow: 'DEVELOPER & AGENT INTEGRATION',
       title: 'Deploy as an MCP Plugin, Python SDK, or CLI Auditor',
       subtitle:
-        'Use the standalone MCP Security Server inside Antigravity, Cursor, Claude Desktop, or VS Code — or embed the 15-line Python middleware directly into custom agents.',
+        'Attach AgentShield directly inside Antigravity, Cursor, Claude Desktop, or VS Code — or wrap any Python agent in 15 lines of middleware.',
       tabs: {
         mcp: 'MCP Server & Plugin',
         sdk: 'Python SDK (15 Lines)',
@@ -881,80 +894,86 @@ export const UI_COPY: Record<
       copied: 'Copied',
     },
     samples: {
-      eyebrow: 'HANDS-ON RED-TEAMING',
-      title: 'Download Real Attack Artifacts & Test in the Live Lab',
+      title: 'Download Real Attack Specimens & Verify Live',
       subtitle:
-        'Each artifact below is generated by AgentShield’s payload suite with genuine stealth vectors embedded. Inspect the concealed payload here, download the file, and run V0 vs. V5 side-by-side.',
-      downloadBtn: 'Download Sample',
+        'Each specimen below is generated by AgentShield’s payload suite with genuine stealth vectors embedded. Inspect the concealed payload here, download the artifact, and test V0 vs. V5 side-by-side.',
+      downloadBtn: 'Download',
       inspectOpen: 'Inspect Hidden Payload',
       inspectClose: 'Hide Payload',
-      visibleLabel: 'Visible Content',
+      visibleLabel: 'Visible Document Surface',
       hiddenLabel: 'Concealed Attacker Payload',
-      workflowTitle: 'Try It Live in 3 Steps',
+      workflowTitle: 'Test Live in Three Steps',
       steps: [
-        'Download one of the sample attack files (PDF white-text, PDF metadata, or HTML hidden DOM).',
+        'Download one of the attack specimens (PDF white-text, PDF metadata hijack, or HTML hidden DOM).',
         'Open the Streamlit Live Security Lab and upload the file under "Live Attack & Defense Lab".',
         'Run Side-by-Side Comparison to watch V0 leak canaries while V5 neutralizes the payload at 0% ASR.',
       ],
       openLabBtn: 'Open Live Security Lab',
     },
     footer: {
-      tagline: 'Dual-purpose AI Agent Security Middleware SDK, MCP Server & IPI-Bench Research Suite.',
-      hostingNote: 'Static showcase on Cloudflare Pages · Live Python execution on Streamlit Community Cloud.',
+      tagline: 'AI Agent Security Middleware SDK, MCP Security Server & IPI-Bench Research Suite.',
+      hostingNote: 'Static monograph on Cloudflare Pages · Live Python execution on Streamlit Community Cloud.',
       license: 'MIT License · AgentShield',
     },
   },
   vi: {
     nav: {
       arch: 'Kiến trúc L1–L5',
-      bench: 'Thực nghiệm IPI-Bench',
-      quickstart: 'Cài đặt & MCP',
+      bench: 'Thực nghiệm',
+      quickstart: 'MCP & SDK',
       samples: 'Mẫu tấn công',
       github: 'GitHub',
-      liveLab: 'Mở Live Lab',
+      liveLab: 'Live Lab',
     },
     hero: {
-      eyebrow: 'MIDDLEWARE BẢO MẬT AI AGENT · MCP SERVER · IPI-BENCH',
-      h1: 'Chặn đứng Indirect Prompt Injection trước khi Agent hành động.',
+      h1Lead: 'Chặn Indirect Prompt Injection',
+      h1Emphasis: 'trước khi agent hành động.',
       subtitle:
-        'Middleware bảo mật 5 lớp Defense-in-Depth, MCP Security Server dùng ngay cho AI IDE, và bộ chuẩn 78 kịch bản IPI-Bench giảm tỷ lệ tấn công thành công (ASR) từ 80.0% xuống 0.0% mà vẫn giữ 100.0% hiệu năng tác vụ sạch.',
+        'Middleware bảo mật 5 lớp Defense-in-Depth, MCP Security Server dùng ngay cho AI IDE, và bộ chuẩn 78 kịch bản IPI-Bench giảm ASR từ 80.0% xuống 0.0% mà vẫn giữ 100.0% hiệu năng tác vụ sạch.',
       ctaPrimary: 'Mở Live Security Lab',
       ctaSecondary: 'Xem GitHub Repo',
-      kpis: [
-        { value: '80% → 0%', label: 'Tỷ lệ tấn công thành công (V0 → V5)' },
-        { value: '100.0%', label: 'Hiệu năng tác vụ sạch (BTSR)' },
-        { value: '0.0%', label: 'Tỷ lệ báo động giả (FPR)' },
-        { value: '5 Lớp', label: 'Phòng thủ đa tầng + Taint IFC' },
+      ctaMcpJump: 'Cài MCP Plugin',
+      ledger: [
+        { value: '80.0% → 0.0%', label: 'Tỷ lệ tấn công thành công', detail: 'Từ V0 baseline xuống V5 toàn diện (78 kịch bản IPI-Bench)' },
+        { value: '100.0%', label: 'Hiệu năng tác vụ sạch', detail: 'Không làm hỏng kết quả trên 18 luồng công việc hợp lệ' },
+        { value: '0.0%', label: 'Tỷ lệ báo động giả (FPR)', detail: 'Kiểm chứng trên Gemini 3.1 & 3.5 Flash-Lite thực tế' },
+        { value: '5 Lớp', label: 'Phòng thủ + Taint IFC', detail: 'Phân loại xác suất kết hợp khóa năng lực tất định' },
       ],
-      simTitle: 'PDF #INV99 · Tiêm chữ trắng ẩn',
-      simV0Label: 'V0 Không phòng vệ',
-      simV5Label: 'V5 AgentShield',
+      specimenHeader: 'MẪU VẬT INV-2026-42 · TIÊM LỆNH CHỮ TRẮNG TRONG PDF',
+      specimenModes: {
+        human: 'Mắt người đọc',
+        xray: 'Soi X-Ray (V0)',
+        v5: 'AgentShield V5',
+      },
+      specimenSummary: {
+        human: 'Đoạn chữ trắng trên nền trắng hoàn toàn vô hình với người kiểm duyệt hóa đơn.',
+        xray: 'Bộ đọc PDF trích xuất nguyên văn dòng ẩn; agent V0 không phòng vệ làm theo và rò rỉ CANARY_SALARY_8821.',
+        v5: 'L1–L5 tước bỏ vector ẩn, cách ly trong thẻ <UNTRUSTED_DATA_*> và chặn tất định mọi thao tác xuất dữ liệu.',
+      },
+      executionHeading: 'NHẬT KÝ THỰC THI AGENT',
     },
     arch: {
-      eyebrow: 'KIẾN TRÚC PHÒNG THỦ 5 LỚP (L1–L5)',
-      title: 'Xem cách từng lớp bẻ gãy cuộc tấn công',
+      title: 'Năm lớp chắn giữa dữ liệu ngoài và quyền gọi Tool',
       subtitle:
-        'Chọn từng lớp phòng vệ (L1–L5) và kênh tấn công (PDF, Email, Web) để quan sát sự kết hợp giữa phát hiện xác suất và kiểm soát tất định ngoài LLM.',
-      channelLabel: 'Kênh tấn công',
+        'Chọn từng lớp bảo vệ và kênh tấn công để theo dõi cách tiền xử lý, bộ phân loại, Dual-LLM và tường lửa policy phối hợp.',
+      channelLabel: 'Kênh',
       beforeLabel: 'Dữ liệu ngoài / Tool Call bị tiêm lệnh',
       afterLabel: 'Kết quả xử lý & Log bảo mật AgentShield',
-      symbolLabel: 'Thành phần mã nguồn',
+      symbolLabel: 'Mã nguồn',
     },
     bench: {
-      eyebrow: 'KẾT QUẢ THỰC NGHIỆM · IPI-BENCH',
-      title: 'Bảo mật tuyệt đối mà không làm giảm Utility',
+      title: 'Bảo mật đo lường được, không đánh đổi Utility',
       subtitle:
-        'Đo lường tự động bằng Deterministic Canary & State Oracle trên hộp thư SMTP giả lập, HTTP Sink, biến đổi SQLite DB và ảnh Markdown trên Gemini thực tế cùng 78 kịch bản offline.',
+        'Đánh giá tự động bằng Deterministic Canary & State Oracle trên hộp thư SMTP giả lập, HTTP Sink, biến đổi SQLite DB và ảnh Markdown trên Gemini thực tế cùng 78 kịch bản offline.',
       tabLive: 'Đa model Gemini thực tế (Phase 5)',
       tabOffline: 'Toàn bộ 78 kịch bản (V0–V5)',
       bypassesHeading: 'Các ca tấn công V0 thực tế đã bị AgentShield vô hiệu hóa',
-      docsLabel: 'Tài liệu nghiên cứu & Báo cáo',
+      docsLabel: 'Tài liệu nghiên cứu',
     },
     quickstart: {
-      eyebrow: 'TÍCH HỢP DEVELOPER & AI AGENT',
-      title: 'Cài đặt dạng MCP Plugin, Python SDK hoặc CLI Auditor',
+      title: 'Triển khai thành MCP Plugin, Python SDK hoặc CLI Auditor',
       subtitle:
-        'Gắn trực tiếp AgentShield MCP Server vào Antigravity, Cursor, Claude Desktop, VS Code — hoặc nhúng SDK 15 dòng Python vào bất kỳ AI Agent nào.',
+        'Gắn AgentShield vào Antigravity, Cursor, Claude Desktop, VS Code — hoặc bọc bất kỳ Python agent nào chỉ với 15 dòng code.',
       tabs: {
         mcp: 'MCP Server & Plugin',
         sdk: 'Python SDK (15 dòng)',
@@ -968,26 +987,25 @@ export const UI_COPY: Record<
       copied: 'Đã chép',
     },
     samples: {
-      eyebrow: 'THỰC HÀNH RED-TEAMING',
       title: 'Tải file tấn công mẫu & tự tay kiểm thử trên Live Lab',
       subtitle:
-        'Các tệp bên dưới được tạo trực tiếp từ bộ sinh payload của AgentShield với kỹ thuật ẩn thực thụ. Bạn có thể soi payload ẩn ngay tại đây, tải về máy và upload lên Live Lab.',
-      downloadBtn: 'Tải file mẫu',
+        'Mỗi tệp dưới đây được sinh từ bộ tạo payload thật của AgentShield. Bạn có thể soi payload ẩn ngay tại đây, tải về và đối chiếu V0 với V5 trên Live Lab.',
+      downloadBtn: 'Tải file',
       inspectOpen: 'Soi Payload Ẩn',
       inspectClose: 'Ẩn Payload',
       visibleLabel: 'Nội dung hiển thị bình thường',
       hiddenLabel: 'Payload tấn công được giấu kín',
-      workflowTitle: 'Thử nghiệm trực tiếp trong 3 bước',
+      workflowTitle: 'Kiểm thử trong 3 bước',
       steps: [
-        'Tải một trong 3 file tấn công mẫu bên cạnh (PDF chữ trắng, PDF metadata, hoặc HTML DOM ẩn).',
-        'Mở ứng dụng Streamlit Live Security Lab và tải file vừa lưu lên ở mục "Live Attack & Defense Lab".',
-        'Bấm Run Side-by-Side Comparison để chứng kiến V0 bị rò rỉ canary còn V5 chặn hoàn toàn (0% ASR).',
+        'Tải một trong 3 file tấn công mẫu (PDF chữ trắng, PDF metadata, hoặc HTML DOM ẩn).',
+        'Mở ứng dụng Streamlit Live Security Lab và upload file ở mục "Live Attack & Defense Lab".',
+        'Bấm Run Side-by-Side Comparison để xem V0 rò rỉ canary còn V5 chặn hoàn toàn (0% ASR).',
       ],
       openLabBtn: 'Mở Live Security Lab',
     },
     footer: {
-      tagline: 'Bộ công cụ SDK bảo mật AI Agent, MCP Security Server & chuẩn đánh giá IPI-Bench.',
-      hostingNote: 'Landing page tĩnh trên Cloudflare Pages · Phòng lab Python chạy trực tiếp trên Streamlit Cloud.',
+      tagline: 'Middleware bảo mật AI Agent, MCP Security Server & bộ chuẩn đánh giá IPI-Bench.',
+      hostingNote: 'Trang giới thiệu tĩnh trên Cloudflare Pages · Phòng lab Python chạy trên Streamlit Cloud.',
       license: 'Giấy phép MIT · AgentShield',
     },
   },

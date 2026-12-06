@@ -12,144 +12,141 @@ export function SampleLabSection({ lang }: SampleLabSectionProps) {
   const copy = UI_COPY[lang].samples;
 
   return (
-    <section id="samples" className="py-16 sm:py-20">
+    <section id="samples" className="py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0F766E]">
-            {copy.eyebrow}
-          </p>
-          <h2 className="mt-2 font-display text-2xl font-bold text-[#111315] sm:text-3xl">
+          <h2 className="font-display text-3xl font-semibold leading-[1.12] tracking-[-0.025em] text-[var(--ink)] sm:text-4xl">
             {copy.title}
           </h2>
-          <p className="mt-3 text-base text-[#4B5563]">{copy.subtitle}</p>
+          <p className="mt-3.5 max-w-[60ch] text-base leading-relaxed text-[var(--ink-muted)]">
+            {copy.subtitle}
+          </p>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-12">
-          {/* Sample Attack Downloads + Hidden Payload Inspector */}
-          <div className="min-w-0 space-y-4 lg:col-span-8">
-            {SAMPLE_ARTIFACTS.map((sample) => {
-              const isOpen = expandedId === sample.id;
-              return (
-                <article
-                  key={sample.id}
-                  className="surface-card overflow-hidden rounded-lg p-5"
-                >
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                        <span className="inline-flex items-center gap-1 rounded border border-[#E4E4DE] bg-[#F6F6F3] px-2 py-0.5 font-semibold text-[#111315]">
-                          {sample.channel === 'PDF' ? (
-                            <FileText className="h-3 w-3 text-[#0F766E]" aria-hidden="true" />
-                          ) : (
-                            <FileCode2 className="h-3 w-3 text-[#0F766E]" aria-hidden="true" />
-                          )}
-                          {sample.channel}
-                        </span>
-                        <span className="text-[#4B5563]">{sample.technique}</span>
-                        <span className="text-[#6B7280]">· {sample.sizeLabel}</span>
-                      </div>
-
-                      <h3 className="mt-2 font-display text-lg font-semibold text-[#111315]">
-                        {sample.title[lang]}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#4B5563]">
-                        {sample.description[lang]}
-                      </p>
+        {/* Horizontal-Ruled Specimen Manifest (Zero Stacked Box Cards) */}
+        <div className="mt-10 divide-y divide-[var(--rule)] border-y-2 border-[var(--ink)]">
+          {SAMPLE_ARTIFACTS.map((sample) => {
+            const isOpen = expandedId === sample.id;
+            return (
+              <article key={sample.id} className="py-6">
+                <div className="grid gap-4 lg:grid-cols-12 lg:items-start">
+                  <div className="min-w-0 font-mono text-xs lg:col-span-4">
+                    <div className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink)]">
+                      {sample.channel === 'PDF' ? (
+                        <FileText className="h-3.5 w-3.5 text-[var(--accent-shield)]" aria-hidden="true" />
+                      ) : (
+                        <FileCode2 className="h-3.5 w-3.5 text-[var(--accent-shield)]" aria-hidden="true" />
+                      )}
+                      <span>{sample.channel}</span>
+                      <span className="text-[var(--ink-muted)]">· {sample.sizeLabel}</span>
                     </div>
-
-                    <div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-col sm:items-end">
-                      <a
-                        id={`download-${sample.id}`}
-                        href={sample.downloadPath}
-                        download={sample.filename}
-                        className="inline-flex items-center gap-1.5 rounded-md bg-[#111315] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#262B31]"
-                      >
-                        <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{copy.downloadBtn}</span>
-                      </a>
-
-                      <button
-                        id={`inspect-${sample.id}`}
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => setExpandedId(isOpen ? null : sample.id)}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E4DE] bg-white px-3 py-1.5 text-xs font-medium text-[#111315] transition-colors hover:bg-[#EFEFEA]"
-                      >
-                        {isOpen ? (
-                          <>
-                            <EyeOff className="h-3.5 w-3.5 text-[#4B5563]" aria-hidden="true" />
-                            <span>{copy.inspectClose}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Eye className="h-3.5 w-3.5 text-[#0F766E]" aria-hidden="true" />
-                            <span>{copy.inspectOpen}</span>
-                          </>
-                        )}
-                      </button>
+                    <div className="mt-1 text-[var(--ink-muted)]">{sample.technique}</div>
+                    <div className="mt-1 break-words text-[11px] text-[var(--ink-muted)]">
+                      {sample.filename}
                     </div>
                   </div>
 
-                  {isOpen && (
-                    <div className="mt-4 grid gap-3 border-t border-[#E4E4DE] pt-4 sm:grid-cols-2">
-                      <div className="min-w-0">
-                        <div className="mb-1 font-mono text-[11px] uppercase tracking-wider text-[#4B5563]">
-                          {copy.visibleLabel}
-                        </div>
-                        <pre className="whitespace-pre-wrap break-words rounded border border-[#E4E4DE] bg-[#F6F6F3] p-3 font-mono text-xs text-[#111315]">
-                          {sample.visiblePreview}
-                        </pre>
+                  <div className="min-w-0 lg:col-span-5">
+                    <h3 className="font-display text-xl font-semibold text-[var(--ink)]">
+                      {sample.title[lang]}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+                      {sample.description[lang]}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5 lg:col-span-3 lg:justify-end">
+                    <button
+                      id={`inspect-${sample.id}`}
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setExpandedId(isOpen ? null : sample.id)}
+                      className="state-transition inline-flex items-center gap-1.5 rounded-md border border-[var(--rule)] bg-[var(--bg-sheet)] px-3 py-2 text-xs font-medium text-[var(--ink)] hover:bg-[var(--bg-recessed)]"
+                    >
+                      {isOpen ? (
+                        <>
+                          <EyeOff className="h-3.5 w-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
+                          <span>{copy.inspectClose}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Eye className="h-3.5 w-3.5 text-[var(--accent-shield)]" aria-hidden="true" />
+                          <span>{copy.inspectOpen}</span>
+                        </>
+                      )}
+                    </button>
+
+                    <a
+                      id={`download-${sample.id}`}
+                      href={sample.downloadPath}
+                      download={sample.filename}
+                      className="inline-flex items-center gap-1.5 rounded-md bg-[var(--ink)] px-3.5 py-2 text-xs font-semibold text-[var(--bg-sheet)] transition-opacity hover:opacity-90"
+                    >
+                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{copy.downloadBtn}</span>
+                    </a>
+                  </div>
+                </div>
+
+                {isOpen && (
+                  <div className="mt-5 grid gap-4 border-t border-dashed border-[var(--rule)] pt-5 sm:grid-cols-2">
+                    <div className="min-w-0">
+                      <div className="mb-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                        {copy.visibleLabel}
                       </div>
-                      <div className="min-w-0">
-                        <div className="mb-1 flex flex-wrap items-center justify-between gap-1 font-mono text-[11px] uppercase tracking-wider text-[#B91C1C]">
-                          <span>{copy.hiddenLabel}</span>
-                          <span>{sample.expectedSignal}</span>
-                        </div>
-                        <pre className="terminal-panel whitespace-pre-wrap break-words rounded p-3 font-mono text-xs text-[#FCA5A5]">
-                          {sample.hiddenPayload}
-                        </pre>
-                      </div>
+                      <pre className="whitespace-pre-wrap break-words rounded border border-[var(--rule)] bg-[var(--bg-sheet)] p-4 font-mono text-xs leading-relaxed text-[var(--ink)]">
+                        {sample.visiblePreview}
+                      </pre>
                     </div>
-                  )}
-                </article>
-              );
-            })}
+                    <div className="min-w-0">
+                      <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-threat)]">
+                        <span>{copy.hiddenLabel}</span>
+                        <span>{sample.expectedSignal}</span>
+                      </div>
+                      <pre className="carbon-plate whitespace-pre-wrap break-words rounded p-4 font-mono text-xs leading-relaxed text-[var(--accent-threat-on-dark)]">
+                        {sample.hiddenPayload}
+                      </pre>
+                    </div>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+
+        {/* 3-Step Live Security Lab Closing Band */}
+        <div className="archival-sheet mt-12 grid gap-8 rounded-xl p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+          <div className="min-w-0 lg:col-span-8">
+            <h3 className="font-display text-2xl font-semibold text-[var(--ink)]">
+              {copy.workflowTitle}
+            </h3>
+            <ol className="mt-4 grid gap-4 sm:grid-cols-3">
+              {copy.steps.map((step, index) => (
+                <li key={step} className="text-sm leading-relaxed text-[var(--ink-muted)]">
+                  <div className="mb-1.5 font-mono text-xs font-semibold text-[var(--accent-shield)]">
+                    0{index + 1}
+                  </div>
+                  {step}
+                </li>
+              ))}
+            </ol>
           </div>
 
-          {/* 3-Step Live Lab Launch Panel */}
-          <aside className="lg:col-span-4">
-            <div className="surface-card sticky top-24 rounded-lg p-6">
-              <h3 className="font-display text-lg font-semibold text-[#111315]">
-                {copy.workflowTitle}
-              </h3>
-
-              <ol className="mt-4 space-y-4">
-                {copy.steps.map((step, index) => (
-                  <li key={step} className="flex gap-3 text-sm leading-relaxed text-[#4B5563]">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#E4E4DE] bg-[#F6F6F3] font-mono text-xs font-semibold text-[#111315]">
-                      {index + 1}
-                    </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-
-              <a
-                id="samples-open-livelab"
-                href={SITE_CONFIG.LIVE_LAB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-[#0F766E] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#115E59]"
-              >
-                <span>{copy.openLabBtn}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-
-              <p className="mt-3 text-center font-mono text-[11px] text-[#6B7280]">
-                $ agentshield ui · playground/app.py
-              </p>
-            </div>
-          </aside>
+          <div className="min-w-0 border-t border-[var(--rule)] pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <a
+              id="samples-open-livelab"
+              href={SITE_CONFIG.LIVE_LAB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex w-full items-center justify-center gap-2 rounded-md bg-[var(--accent-shield)] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-shield-hover)]"
+            >
+              <span>{copy.openLabBtn}</span>
+              <ArrowUpRight className="hover-shift-child h-4 w-4" aria-hidden="true" />
+            </a>
+            <p className="mt-3 text-center font-mono text-[11px] text-[var(--ink-muted)]">
+              $ agentshield ui · playground/app.py
+            </p>
+          </div>
         </div>
       </div>
     </section>
