@@ -1,34 +1,66 @@
 @import "tailwindcss";
 
+:root {
+  --bg-canvas: oklch(0.968 0.008 82);
+  --bg-recessed: oklch(0.938 0.011 82);
+  --bg-sheet: oklch(0.992 0.004 85);
+  --bg-plate: oklch(0.165 0.008 70);
+  --bg-plate-elevated: oklch(0.205 0.009 70);
+
+  --ink: oklch(0.17 0.01 70);
+  --ink-muted: oklch(0.41 0.012 75);
+  --ink-on-dark: oklch(0.95 0.008 82);
+  --ink-on-dark-muted: oklch(0.76 0.012 80);
+
+  --rule: oklch(0.855 0.012 80);
+  --rule-strong: oklch(0.27 0.01 70);
+  --rule-dark: oklch(0.29 0.01 70);
+
+  --accent-shield: oklch(0.44 0.095 178);
+  --accent-shield-hover: oklch(0.37 0.09 178);
+  --accent-shield-soft: oklch(0.95 0.024 178);
+  --accent-shield-on-dark: oklch(0.77 0.115 178);
+
+  --accent-threat: oklch(0.51 0.19 27);
+  --accent-threat-soft: oklch(0.955 0.025 25);
+  --accent-threat-on-dark: oklch(0.74 0.16 25);
+
+  --accent-taint: oklch(0.57 0.14 68);
+  --accent-taint-soft: oklch(0.96 0.03 75);
+  --accent-taint-on-dark: oklch(0.8 0.13 75);
+}
+
 @theme {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #f6f6f3;
-    color: #111315;
+    background-color: var(--bg-canvas);
+    color: var(--ink);
     scroll-behavior: smooth;
+    caret-color: var(--accent-shield);
   }
 
   body {
     position: relative;
     min-height: 100vh;
-    background-color: #f6f6f3;
+    background-color: var(--bg-canvas);
+    color: var(--ink);
   }
 
-  /* Subtle tactile paper-grain texture across the canvas (zero grid/dot patterns) */
+  /* Tactile archival paper grain */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.028;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   #root {
@@ -41,7 +73,11 @@
   h3,
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   code,
@@ -49,21 +85,103 @@
   .font-mono {
     font-family: var(--font-mono);
   }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+
+  ::selection {
+    background-color: var(--accent-shield-soft);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-shield);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom subtle archival scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-recessed);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border: 2px solid var(--bg-recessed);
+  border-radius: 999px;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-.surface-card {
-  background-color: #ffffff;
-  border: 1px solid #e4e4de;
-  box-shadow: 0 1px 2px rgba(17, 19, 21, 0.04);
+.archival-sheet {
+  background-color: var(--bg-sheet);
+  border: 1px solid var(--rule);
+  box-shadow:
+    0 2px 6px rgba(28, 25, 22, 0.04),
+    0 14px 32px -18px rgba(28, 25, 22, 0.14);
 }
 
-.terminal-panel {
-  background-color: #14171a;
-  color: #e5e7eb;
-  border: 1px solid #262b31;
-  box-shadow: 0 14px 36px -14px rgba(17, 19, 21, 0.25);
+.carbon-plate {
+  background-color: var(--bg-plate);
+  color: var(--ink-on-dark);
+  border: 1px solid var(--rule-dark);
+  box-shadow: 0 18px 42px -18px rgba(20, 18, 16, 0.34);
+}
+
+/* Focal Moment: Forensic Document X-Ray Clip-Path Reveal */
+.xray-layer {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  transition:
+    clip-path 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 240ms ease;
+}
+
+.xray-layer[data-active="true"] {
+  clip-path: inset(0 0% 0 0);
+  opacity: 1;
+}
+
+.state-transition {
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-shift-child {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .hover-shift-child {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .xray-layer {
+    clip-path: none;
+    transition: opacity 150ms linear;
+  }
+  .xray-layer[data-active="false"] {
+    opacity: 0;
+  }
+  .xray-layer[data-active="true"] {
+    opacity: 1;
+  }
+  .state-transition {
+    transition-duration: 120ms;
+  }
+  .group:hover .hover-shift-child {
+    transform: none;
+  }
 }

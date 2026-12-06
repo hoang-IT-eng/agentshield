@@ -20,42 +20,39 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E4E4DE] bg-[#F6F6F3]/92 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--rule)] bg-[var(--bg-canvas)]/94 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <a
           href="#"
           id="nav-brand"
-          className="flex shrink-0 items-center gap-2 text-[#111315] transition-opacity hover:opacity-80 sm:gap-2.5"
+          className="flex shrink-0 items-center gap-2.5 text-[var(--ink)] transition-opacity hover:opacity-80"
         >
           <svg
-            width="26"
-            height="26"
+            width="28"
+            height="28"
             viewBox="0 0 32 32"
             fill="none"
             aria-hidden="true"
-            className="shrink-0 sm:h-7 sm:w-7"
+            className="shrink-0"
           >
-            <rect width="32" height="32" rx="7" fill="#111315" />
+            <rect width="32" height="32" rx="6" fill="#1A1916" />
             <path
               d="M16 5.5L24.5 9V15.3C24.5 20.8 20.9 25.1 16 26.5C11.1 25.1 7.5 20.8 7.5 15.3V9L16 5.5Z"
-              stroke="#14B8A6"
+              stroke="#42B3A1"
               strokeWidth="1.9"
-              fill="#0F766E"
-              fillOpacity="0.22"
+              fill="#12564D"
+              fillOpacity="0.65"
             />
             <path
               d="M12.5 16L15 18.5L19.8 13.4"
-              stroke="#F6F6F3"
+              stroke="#F4F1EA"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
           </svg>
-          <span className="font-display text-base font-semibold tracking-tight text-[#111315] sm:text-lg">
+          <span className="font-display text-xl font-semibold tracking-tight text-[var(--ink)]">
             AgentShield
-          </span>
-          <span className="hidden rounded border border-[#E4E4DE] bg-white px-1.5 py-0.5 font-mono text-[11px] text-[#4B5563] sm:inline-block">
-            v0.1.0
           </span>
         </a>
 
@@ -64,27 +61,27 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-[#4B5563] transition-colors hover:text-[#111315]"
+              className="text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <div
             role="group"
             aria-label="Language switch"
-            className="inline-flex rounded-md border border-[#E4E4DE] bg-white p-0.5 font-mono text-[11px] sm:text-xs"
+            className="inline-flex rounded-md border border-[var(--rule)] bg-[var(--bg-sheet)] p-0.5 font-mono text-[11px] sm:text-xs"
           >
             <button
               id="lang-en-btn"
               type="button"
               onClick={() => onToggleLang('en')}
-              className={`rounded px-1.5 py-1 transition-colors sm:px-2 ${
+              className={`state-transition rounded px-2 py-1 ${
                 lang === 'en'
-                  ? 'bg-[#111315] text-white'
-                  : 'text-[#4B5563] hover:text-[#111315]'
+                  ? 'bg-[var(--ink)] text-[var(--bg-sheet)]'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
               }`}
             >
               EN
@@ -93,10 +90,10 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
               id="lang-vi-btn"
               type="button"
               onClick={() => onToggleLang('vi')}
-              className={`rounded px-1.5 py-1 transition-colors sm:px-2 ${
+              className={`state-transition rounded px-2 py-1 ${
                 lang === 'vi'
-                  ? 'bg-[#111315] text-white'
-                  : 'text-[#4B5563] hover:text-[#111315]'
+                  ? 'bg-[var(--ink)] text-[var(--bg-sheet)]'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
               }`}
             >
               VI
@@ -108,7 +105,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
             href={SITE_CONFIG.GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-md border border-[#E4E4DE] bg-white px-3 py-1.5 text-sm font-medium text-[#111315] transition-colors hover:bg-[#EFEFEA] sm:inline-flex"
+            className="hidden rounded-md border border-[var(--rule)] bg-[var(--bg-sheet)] px-3 py-1.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--bg-recessed)] sm:inline-flex"
           >
             {copy.github}
           </a>
@@ -118,10 +115,10 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
             href={SITE_CONFIG.LIVE_LAB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-[#0F766E] px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#115E59] sm:px-3.5 sm:text-sm"
+            className="group inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-[var(--accent-shield)] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-shield-hover)] sm:px-3.5 sm:text-sm"
           >
             <span>{copy.liveLab}</span>
-            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <ArrowUpRight className="hover-shift-child h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </a>
 
           <button
@@ -130,7 +127,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-md border border-[#E4E4DE] bg-white p-1.5 text-[#111315] md:hidden"
+            className="inline-flex items-center justify-center rounded-md border border-[var(--rule)] bg-[var(--bg-sheet)] p-1.5 text-[var(--ink)] md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -138,14 +135,14 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-[#E4E4DE] bg-white px-4 py-3 md:hidden">
+        <div className="border-t border-[var(--rule)] bg-[var(--bg-sheet)] px-4 py-3 md:hidden">
           <nav className="flex flex-col gap-2.5">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-1 text-sm font-medium text-[#111315]"
+                className="py-1 text-sm font-medium text-[var(--ink)]"
               >
                 {item.label}
               </a>
@@ -154,7 +151,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
               href={SITE_CONFIG.GITHUB_REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="py-1 text-sm font-medium text-[#4B5563]"
+              className="py-1 text-sm font-medium text-[var(--ink-muted)]"
             >
               {copy.github} ↗
             </a>

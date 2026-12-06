@@ -10,22 +10,24 @@ export function Footer({ lang }: FooterProps) {
   const copy = UI_COPY[lang].footer;
 
   return (
-    <footer className="border-t border-[#E4E4DE] bg-white py-10">
+    <footer className="border-t border-[var(--rule)] bg-[var(--bg-recessed)]/55 py-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div>
-          <div className="font-display text-base font-semibold text-[#111315]">
+          <div className="font-display text-lg font-semibold text-[var(--ink)]">
             AgentShield
           </div>
-          <p className="mt-1 text-xs text-[#4B5563]">{copy.tagline}</p>
-          <p className="mt-1 font-mono text-[11px] text-[#6B7280]">{copy.hostingNote}</p>
+          <p className="mt-1 text-xs text-[var(--ink-muted)]">{copy.tagline}</p>
+          <p className="mt-1 font-mono text-[11px] text-[var(--ink-muted)]">
+            {copy.hostingNote}
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#4B5563]">
+        <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[var(--ink-muted)]">
           <a
             href={SITE_CONFIG.GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-[#111315]"
+            className="inline-flex items-center gap-1 text-[var(--ink)] hover:underline"
           >
             GitHub <ArrowUpRight className="h-3 w-3" />
           </a>
@@ -33,19 +35,27 @@ export function Footer({ lang }: FooterProps) {
             href={SITE_CONFIG.PLUGIN_DOCS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-[#111315]"
+            className="inline-flex items-center gap-1 text-[var(--ink)] hover:underline"
           >
             MCP Plugin <ArrowUpRight className="h-3 w-3" />
+          </a>
+          <a
+            href={SITE_CONFIG.PAPER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-[var(--ink)] hover:underline"
+          >
+            Paper Draft <ArrowUpRight className="h-3 w-3" />
           </a>
           <a
             href={SITE_CONFIG.LIVE_LAB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[#0F766E] hover:text-[#115E59]"
+            className="inline-flex items-center gap-1 font-semibold text-[var(--accent-shield)] hover:underline"
           >
             Live Security Lab <ArrowUpRight className="h-3 w-3" />
           </a>
-          <span className="font-mono text-[11px] text-[#6B7280]">{copy.license}</span>
+          <span className="font-mono text-[11px]">{copy.license}</span>
         </div>
       </div>
     </footer>
