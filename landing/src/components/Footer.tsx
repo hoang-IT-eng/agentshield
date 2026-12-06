@@ -3,7 +3,7 @@ import type { Copy } from '../data/copy';
 
 export function Footer({ t }: { t: Copy }) {
   return (
-    <footer className="ft">
+    <footer className="ft" data-seam>
       <div className="wrap ft-in">
         <p className="ft-line">{t.footer.line}</p>
         <p className="links">

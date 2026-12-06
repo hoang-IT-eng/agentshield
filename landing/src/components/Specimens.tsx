@@ -3,7 +3,7 @@ import { type Copy, type Lang, SAMPLES } from '../data/copy';
 
 export function Specimens({ t, lang }: { t: Copy; lang: Lang }) {
   return (
-    <section id="samples" className="sp" aria-labelledby="sp-h">
+    <section id="samples" className="sp" aria-labelledby="sp-h" data-seam>
       <div className="wrap">
         <h2 id="sp-h" className="sec-h">
           {t.samples.title}
