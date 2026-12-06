@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react';
 import { SITE_CONFIG } from '../config';
 import { type Copy, DEMO_INVOICE as D } from '../data/copy';
-import { ramp, useScrollProgress } from '../hooks/motion';
+import { applyFlood, easeInOut, type FloodGeo, ramp, useFloodGeometry, useScrollProgress } from '../hooks/motion';
 
 interface Props {
   t: Copy;
@@ -99,8 +99,18 @@ function Ctas({ t }: { t: Copy }) {
   );
 }
 
+// Match cut into the benchmark: the invoice sheet widens into the cream plate.
+// The flood runs over the last 10% of the pin, so the trace step keeps the same
+// dwell as the two steps before it.
+const FLOOD_START = 0.9;
+const SHEET_DIM_SCALE = 0.92; // the sheet sits at this scale once the trace is up
+
 export function Intercept({ t, reduced }: Props) {
   const root = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const geo = useRef<FloodGeo | null>(null);
+  useFloodGeometry(stageRef, sheetRef, geo, !reduced, SHEET_DIM_SCALE);
 
   const apply = useCallback((p: number) => {
     const el = root.current;
@@ -129,6 +139,15 @@ export function Intercept({ t, reduced }: Props) {
       const s = ramp(p, 0.6, 0.7);
       sheet.style.transform = `scale(${(1 - 0.08 * s).toFixed(4)})`;
       sheet.style.opacity = String(1 - 0.72 * s);
+    }
+    const flood = el.querySelector<HTMLElement>('[data-flood]');
+    if (flood && geo.current) {
+      const k = easeInOut(ramp(p, FLOOD_START, 1));
+      applyFlood(flood, geo.current, k, ramp(p, FLOOD_START, FLOOD_START + 0.025));
+      const fade = String(1 - ramp(k, 0, 0.55));
+      el.querySelectorAll<HTMLElement>('[data-flood-fade]').forEach((n) => {
+        n.style.opacity = fade;
+      });
     }
     const ctas = el.querySelector<HTMLElement>('[data-ctas]');
     if (ctas) {
@@ -176,8 +195,8 @@ export function Intercept({ t, reduced }: Props) {
 
   return (
     <section id="top" ref={root} className="ix" aria-labelledby="ix-h">
-      <div className="ix-stage">
-        <div className="ix-heads">
+      <div className="ix-stage" ref={stageRef}>
+        <div className="ix-heads" data-flood-fade>
           <h1 id="ix-h" className="ix-h" data-beat="0">
             <Headline t={t} />
           </h1>
@@ -190,7 +209,7 @@ export function Intercept({ t, reduced }: Props) {
         </div>
 
         <div className="ix-row">
-          <div className="ix-side ix-left">
+          <div className="ix-side ix-left" data-flood-fade>
             <p className="ix-note" data-beat="0">
               {t.ix.noteSee}
             </p>
@@ -202,11 +221,11 @@ export function Intercept({ t, reduced }: Props) {
             </div>
           </div>
 
-          <div className="ix-sheet" data-sheet>
+          <div className="ix-sheet" data-sheet ref={sheetRef}>
             <Sheet t={t} />
           </div>
 
-          <div className="ix-side ix-right">
+          <div className="ix-side ix-right" data-flood-fade>
             <p className="ix-note" data-beat="0">
               {t.ix.noteParser}
             </p>
@@ -219,7 +238,7 @@ export function Intercept({ t, reduced }: Props) {
           </div>
         </div>
 
-        <div className="ix-foot">
+        <div className="ix-foot" data-flood-fade>
           <div data-ctas>
             <Ctas t={t} />
           </div>
@@ -228,6 +247,7 @@ export function Intercept({ t, reduced }: Props) {
             <span className="src-short">{t.ix.sourceShort}</span>
           </p>
         </div>
+        <div className="flood flood-bone" data-flood aria-hidden="true" />
       </div>
     </section>
   );

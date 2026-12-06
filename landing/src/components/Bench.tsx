@@ -1,8 +1,8 @@
-import { useCallback, useRef } from 'react';
+import { type CSSProperties, useCallback, useRef } from 'react';
 import { SITE_CONFIG } from '../config';
 import { MOCK_ROWS } from '../data/bench';
 import { type Copy, LIVE_ROWS } from '../data/copy';
-import { useScrollProgress } from '../hooks/motion';
+import { applyFlood, easeInOut, type FloodGeo, ramp, useFloodGeometry, useScrollProgress } from '../hooks/motion';
 
 interface Props {
   t: Copy;
@@ -19,9 +19,9 @@ function Plate({ t }: { t: Copy }) {
           {t.bench.plateTitle}
         </h2>
         <p className="sec-lead">{t.bench.plateLead}</p>
-        <ol className="plate-rows">
+        <ol className="plate-rows" data-rise>
           {MOCK_ROWS.map((r, i) => (
-            <li key={r.profile} className="plate-row">
+            <li key={r.profile} className="plate-row" style={{ '--i': i } as CSSProperties}>
               <p className="plate-name">
                 <b>{r.profile}</b>
                 <span>{t.bench.rowNames[i]}</span>
@@ -56,7 +56,7 @@ function Plate({ t }: { t: Copy }) {
 
 function Live({ t }: { t: Copy }) {
   return (
-    <section className="live" aria-labelledby="live-h">
+    <section className="live" aria-labelledby="live-h" data-seam>
       <div className="wrap live-grid">
         <div>
           <h2 id="live-h" className="sec-h">
@@ -123,13 +123,32 @@ function Live({ t }: { t: Copy }) {
   );
 }
 
+// Steps are 1/6.4 of the pin each (unchanged). The match cut into the plate takes
+// the last 0.4 of a step, so V5 keeps a full step of dwell before the stripes
+// swell into the dark plate.
+const STEP_SPAN = 1 / 6.4;
+const FLOOD_START = 1 - 0.4 * STEP_SPAN;
+
 export function Bench({ t, reduced }: Props) {
   const root = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const barsRef = useRef<HTMLDivElement>(null);
+  const geo = useRef<FloodGeo | null>(null);
   const stepRef = useRef(-1);
+  useFloodGeometry(stageRef, barsRef, geo, !reduced);
 
   const apply = useCallback((p: number) => {
     const el = root.current;
     if (!el) return;
+    const flood = el.querySelector<HTMLElement>('[data-flood]');
+    if (flood && geo.current) {
+      const k = easeInOut(ramp(p, FLOOD_START, 1));
+      applyFlood(flood, geo.current, k, ramp(p, FLOOD_START, FLOOD_START + 0.02));
+      const fade = String(1 - ramp(k, 0, 0.55));
+      el.querySelectorAll<HTMLElement>('[data-flood-fade]').forEach((n) => {
+        n.style.opacity = fade;
+      });
+    }
     const step = Math.min(5, Math.floor(p * 6.4));
     if (step === stepRef.current) return;
     stepRef.current = step;
@@ -154,11 +173,11 @@ export function Bench({ t, reduced }: Props) {
     <div id="benchmark">
       {!reduced && (
         <section ref={root} className="bx" aria-labelledby="bx-h">
-          <div className="bx-stage">
+          <div className="bx-stage" ref={stageRef}>
             <h2 id="bx-h" className="sr-only">
               IPI-Bench
             </h2>
-            <div className="bx-top">
+            <div className="bx-top" data-flood-fade>
               <div className="bx-num">
                 {MOCK_ROWS.map((r, i) => (
                   <span key={r.profile} data-step={i} className="bx-n" aria-hidden={i !== 0}>
@@ -178,14 +197,14 @@ export function Bench({ t, reduced }: Props) {
                 <p className="bx-mock">{t.bench.mockLabel}</p>
               </div>
             </div>
-            <div className="bx-bars" aria-hidden="true">
+            <div className="bx-bars" aria-hidden="true" ref={barsRef}>
               {MOCK_ROWS[0].bits.split('').map((b, j) => (
                 <i key={j} className={b === '1' ? 'on' : undefined}>
                   <b style={{ transitionDelay: `${(j % 60) * 6}ms` }} />
                 </i>
               ))}
             </div>
-            <div className="bx-foot">
+            <div className="bx-foot" data-flood-fade>
               <p className="bx-ticks" aria-hidden="true">
                 {MOCK_ROWS.map((r, i) => (
                   <span key={r.profile} data-tick={i} className={i === 0 ? 'is-on' : undefined}>
@@ -195,6 +214,7 @@ export function Bench({ t, reduced }: Props) {
               </p>
               <p className="bx-note">{t.bench.stripeNote}</p>
             </div>
+            <div className="flood flood-ink" data-flood aria-hidden="true" />
           </div>
         </section>
       )}
