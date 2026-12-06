@@ -6,7 +6,7 @@ import { Navbar } from './components/Navbar';
 import { Quickstart } from './components/Quickstart';
 import { Specimens } from './components/Specimens';
 import { COPY, type Lang } from './data/copy';
-import { usePrefersReducedMotion, useSeams } from './hooks/motion';
+import { usePrefersReducedMotion, useWipes } from './hooks/motion';
 
 export function App() {
   const [lang, setLang] = useState<Lang>('en');
@@ -15,7 +15,7 @@ export function App() {
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
   const isHome = pathname === '/' || pathname === '/index.html';
 
-  useSeams(!reduced && isHome);
+  useWipes(!reduced && isHome);
 
   useEffect(() => {
     document.documentElement.lang = lang;

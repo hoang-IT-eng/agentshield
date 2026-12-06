@@ -338,50 +338,29 @@ h1, h2, h3 { text-wrap: balance; }
 .flood-bone { background: var(--bone); }
 .flood-ink { background: var(--ink); }
 
-[data-seam] { position: relative; }
-[data-seam]::before,
-[data-seam]::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; opacity: 0; z-index: 5; }
-[data-seam]::before { top: -1px; height: 2px; background: var(--seam-line, #d23a22); box-shadow: 0 0 10px 1px var(--seam-halo, rgba(210, 58, 34, 0.35)); transform: scaleX(0); transform-origin: var(--seam-origin, 0 50%); }
-[data-seam]::after { bottom: 100%; height: var(--seam-glow-h, 110px); background: linear-gradient(to top, var(--seam-glow, rgba(210, 58, 34, 0.18)), transparent); }
-
-/* each seam differs a little: direction, length, timing, strength */
-.live { --seam-origin: 0 50%; --seam-dur: 1.5s; --seam-glow: rgba(210, 58, 34, 0.2); --seam-glow-h: 110px; }
-.qs   { --seam-origin: 100% 50%; --seam-dur: 1.25s; --seam-delay: 0.05s; --seam-glow: rgba(210, 58, 34, 0.12); --seam-glow-h: 90px; }
-.sp   { --seam-origin: 50% 50%; --seam-dur: 1.7s; --seam-glow: rgba(210, 58, 34, 0.17); --seam-glow-h: 120px; }
-.sp::before { left: 6%; right: 6%; }
-.ft   { --seam-origin: 0 50%; --seam-dur: 1.1s; --seam-glow: rgba(210, 58, 34, 0.1); --seam-glow-h: 80px; }
-.ft::before { right: 24%; }
-.qs-two[data-seam]::before { top: -48px; height: 1px; background: var(--amber); box-shadow: none; --seam-origin: 0 50%; --seam-dur: 1.4s; }
-.qs-two[data-seam]::after { display: none; }
-
-.js-seams [data-seam].is-on::before { animation: seam-line var(--seam-dur, 1.4s) cubic-bezier(0.5, 0, 0.15, 1) var(--seam-delay, 0s) both; will-change: transform, opacity; }
-.js-seams [data-seam].is-on::after { animation: seam-glow var(--seam-dur, 1.4s) ease-out var(--seam-delay, 0s) both; will-change: opacity; }
-.js-seams .qs-two[data-seam].is-on::before { animation-name: seam-line-amber; }
-.js-seams [data-seam].is-done::before,
-.js-seams [data-seam].is-done::after { animation: none; opacity: 0; }
-.js-seams .qs-two[data-seam].is-done::before { opacity: 0.5; transform: none; }
-@keyframes seam-line {
-  0% { transform: scaleX(0); opacity: 0; }
-  10% { opacity: 1; }
-  55% { transform: scaleX(1); opacity: 1; }
-  100% { transform: scaleX(1); opacity: 0; }
+/* Scroll-scrubbed scan wipes (see hooks/motion useWipes). The .sw overlay sits over the top
+ * of the incoming section in the outgoing section's colour; a red line drags the incoming
+ * plate in behind it. Nothing here runs without html.js-wipes. */
+[data-wipe] { position: relative; }
+.sw { display: none; }
+.js-wipes .sw { display: block; position: absolute; left: 0; top: -1px; width: 100%; height: min(100%, 92vh); overflow: hidden; pointer-events: none; z-index: 30; }
+.sw-c { position: absolute; top: 0; bottom: 0; background: var(--sw-bg); will-change: transform; }
+.sw-ltr .sw-c, .sw-rtl .sw-c { left: 0; right: 0; }
+.sw-ltr .sw-c { transform-origin: 100% 0; }
+.sw-rtl .sw-c { transform-origin: 0 0; }
+.sw-center .sw-c { width: 50.2%; }
+.sw-center .sw-c-a { left: 0; transform-origin: 0 0; }
+.sw-center .sw-c-b { right: 0; transform-origin: 100% 0; }
+.sw-up .sw-c { left: 0; right: 0; transform-origin: 50% 0; }
+.sw-l { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform, opacity; --sw-line: #d23a22; --sw-trail: rgba(210, 58, 34, 0.2); }
+.sw-amber .sw-l { --sw-line: var(--amber); --sw-trail: rgba(240, 180, 65, 0.16); }
+.sw-ltr .sw-l, .sw-rtl .sw-l, .sw-center .sw-l { bottom: 0; width: 2px; margin-left: -1px; background: var(--sw-line); box-shadow: 0 0 16px 1px var(--sw-trail); }
+.sw-up .sw-l { right: 0; height: 2px; margin-top: -1px; background: var(--sw-line); box-shadow: 0 0 16px 1px var(--sw-trail); }
+.sw-l::after { content: ""; position: absolute; pointer-events: none; }
+.sw-l.t-l::after { top: 0; bottom: 0; right: 100%; width: clamp(90px, 14vw, 220px); background: linear-gradient(to left, var(--sw-trail), transparent); }
+.sw-l.t-r::after { top: 0; bottom: 0; left: 100%; width: clamp(90px, 14vw, 220px); background: linear-gradient(to right, var(--sw-trail), transparent); }
+.sw-l.t-d::after { left: 0; right: 0; top: 100%; height: clamp(90px, 14vh, 200px); background: linear-gradient(to bottom, var(--sw-trail), transparent); }
+.sw-rtl .sw-l { box-shadow: 0 0 16px 1px rgba(210, 58, 34, 0.26); }
+@media (max-width: 640px) {
+  .sw-l.t-l::after, .sw-l.t-r::after { width: 70px; }
 }
-@keyframes seam-line-amber {
-  0% { transform: scaleX(0); opacity: 0; }
-  12% { opacity: 0.9; }
-  60% { transform: scaleX(1); opacity: 0.9; }
-  100% { transform: scaleX(1); opacity: 0.5; }
-}
-@keyframes seam-glow {
-  0% { opacity: 0; }
-  35% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-/* headings rise after the line; rows of the plate rise in sequence */
-.js-seams [data-seam] .sec-h { opacity: 0; transform: translate3d(0, 26px, 0); }
-.js-seams [data-seam].is-on .sec-h { opacity: 1; transform: none; transition: opacity 0.9s ease 0.4s, transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s; }
-.js-seams [data-rise] .plate-row { opacity: 0; transform: translate3d(0, 18px, 0); }
-.js-seams [data-rise].is-on .plate-row { opacity: 1; transform: none; transition: opacity 0.7s ease calc(var(--i) * 90ms), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 90ms); }
-.js-seams [data-seam].is-done .sec-h,
-.js-seams [data-rise].is-done .plate-row { transition: none; }

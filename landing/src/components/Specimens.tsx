@@ -1,9 +1,11 @@
 import { SITE_CONFIG } from '../config';
+import { Wipe } from './Wipe';
 import { type Copy, type Lang, SAMPLES } from '../data/copy';
 
 export function Specimens({ t, lang }: { t: Copy; lang: Lang }) {
   return (
-    <section id="samples" className="sp" aria-labelledby="sp-h" data-seam>
+    <section id="samples" className="sp" aria-labelledby="sp-h" data-wipe="up">
+      <Wipe mode="up" bg="#10120f" />
       <div className="wrap">
         <h2 id="sp-h" className="sec-h">
           {t.samples.title}

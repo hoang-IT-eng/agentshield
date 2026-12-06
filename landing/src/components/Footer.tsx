@@ -1,9 +1,11 @@
 import { SITE_CONFIG } from '../config';
+import { Wipe } from './Wipe';
 import type { Copy } from '../data/copy';
 
 export function Footer({ t }: { t: Copy }) {
   return (
-    <footer className="ft" data-seam>
+    <footer className="ft" data-wipe="ltr" data-wipe-end="doc">
+      <Wipe mode="ltr" bg="var(--bone)" />
       <div className="wrap ft-in">
         <p className="ft-line">{t.footer.line}</p>
         <p className="links">
