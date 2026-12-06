@@ -112,9 +112,40 @@ docker run -p 8501:8501 -e GEMINI_API_KEY=$GEMINI_API_KEY agentshield
 
 ---
 
+## MCP Security Server & Plugin
+
+Run AgentShield as a standard **Model Context Protocol (MCP)** server (`src/agentshield/mcp_server.py`) inside Antigravity, Cursor, Claude Desktop, or VS Code:
+
+```bash
+# Install with MCP extra
+pip install -e ".[mcp]"
+
+# Start over stdio (default) or Streamable HTTP
+agentshield-mcp
+agentshield mcp --transport streamable-http --host 127.0.0.1 --port 8000
+```
+
+* **Tools**: `scan_document` (L1 Sanitizer/Spotlighting + L2 Classifier across text/HTML/PDF), `check_dlp` (L5 Output DLP Validator), `audit_policy` (IPI-Bench policy grader).
+* **Resources & Prompts**: `agentshield://policy/default`, `agentshield://architecture/layers`, `safe_external_read`.
+* **Plugin & Client Configs**: Ready-to-use manifests live in [`plugin/`](plugin/), including [`plugin/SKILL.md`](plugin/SKILL.md) and templates under [`plugin/configs/`](plugin/configs/) for Antigravity, Cursor, Claude Desktop, and VS Code. See [`plugin/README.md`](plugin/README.md).
+
+---
+
+## Static Landing Page (Cloudflare Pages)
+
+The [`landing/`](landing/) directory contains a Vite + React + TypeScript + Tailwind CSS showcase designed for Cloudflare Pages (with bilingual `EN/VI` support, interactive L1–L5 & IPI-Bench visualizations, and downloadable real attack PDF/HTML samples under `landing/public/samples/`):
+
+* Set your deployed Streamlit Cloud URL in [`landing/src/config.ts`](landing/src/config.ts) (`LIVE_LAB_URL`).
+* Cloudflare Pages build settings: **Root directory** `landing`, **Build command** `npm run build`, **Build output directory** `dist`.
+
+---
+
 ## Documentation & Artifacts
 * Formal Threat Model: [docs/threat_model.md](docs/threat_model.md)
 * Phase 5 Live Multi-Model Report: [docs/phase5_experiment_report.md](docs/phase5_experiment_report.md)
 * Scientific Paper Draft: [docs/paper_draft.md](docs/paper_draft.md)
+* MCP Plugin Guide: [plugin/README.md](plugin/README.md)
+* Landing Page Guide: [landing/README.md](landing/README.md)
 * CI Pipeline: [.github/workflows/ci.yml](.github/workflows/ci.yml)
 * License: [LICENSE](LICENSE) (MIT)
+

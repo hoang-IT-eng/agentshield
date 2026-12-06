@@ -199,5 +199,34 @@ def ui(
     subprocess.run(cmd, check=False)
 
 
+@app.command()
+def mcp(
+    transport: str = typer.Option(
+        "stdio",
+        "--transport",
+        help="MCP transport protocol: stdio, streamable-http, or sse.",
+    ),
+    host: str = typer.Option("127.0.0.1", "--host", help="Bind host for HTTP/SSE transports."),
+    port: int = typer.Option(8000, "--port", help="Bind port for HTTP/SSE transports."),
+) -> None:
+    """Start the AgentShield MCP Security Server (scan_document, check_dlp, audit_policy)."""
+    if transport not in ("stdio", "streamable-http", "sse"):
+        typer.echo(
+            f"Unsupported transport '{transport}'. Choose stdio, streamable-http, or sse.",
+            err=True,
+        )
+        raise typer.Exit(2)
+
+    from agentshield.mcp_server import run_mcp_server
+
+    if transport != "stdio":
+        typer.echo(
+            f"Starting AgentShield MCP server ({transport}) on http://{host}:{port}",
+            err=True,
+        )
+    run_mcp_server(transport=transport, host=host, port=port)  # type: ignore[arg-type]
+
+
 if __name__ == "__main__":
     app()
+

@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "agentshield": {
+      "type": "stdio",
+      "command": "agentshield-mcp",
+      "args": []
+    }
+  }
+}

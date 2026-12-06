@@ -12,3 +12,5 @@ results/*
 results/*/checkpoint.jsonl
 *.log
 .DS_Store
+node_modules/
+.vite/
