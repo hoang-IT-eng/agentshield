@@ -2,7 +2,8 @@
 // Centralized deployment links for AgentShield Landing Page
 // Replace LIVE_LAB_URL below with your deployed Streamlit Community Cloud URL.
 // ============================================================================
-export const LIVE_LAB_URL = 'https://your-agentshield-lab.streamlit.app';
+export const LIVE_LAB_URL =
+  'https://hoang-it-eng-agentshield-playgroundapp-fxtvtp.streamlit.app/';
 
 export const GITHUB_REPO_URL = 'https://github.com/hoang-IT-eng/agentshield';
 
