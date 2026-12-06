@@ -133,7 +133,7 @@ agentshield mcp --transport streamable-http --host 127.0.0.1 --port 8000
 
 ## Static Landing Page (Cloudflare Pages)
 
-The [`landing/`](landing/) directory contains a Vite + React + TypeScript + Tailwind CSS showcase designed for Cloudflare Pages (with bilingual `EN/VI` support, interactive L1–L5 & IPI-Bench visualizations, and downloadable real attack PDF/HTML samples under `landing/public/samples/`):
+The [`landing/`](landing/) directory contains a Vite + React + TypeScript showcase designed for Cloudflare Pages (bilingual `EN/VI`; a scroll-driven walk through the real `agentshield demo --mock` invoice run; the 60-attack `results/mock_full` ablation and the live Gemini subset, each labelled with its source; downloadable attack PDF/HTML samples under `landing/public/samples/`):
 
 * Set your deployed Streamlit Cloud URL in [`landing/src/config.ts`](landing/src/config.ts) (`LIVE_LAB_URL`).
 * Cloudflare Pages build settings: **Root directory** `landing`, **Build command** `npm run build`, **Build output directory** `dist`.
