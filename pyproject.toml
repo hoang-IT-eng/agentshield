@@ -34,9 +34,13 @@ ui = [
 dev = [
   "pytest>=8.2",
 ]
+mcp = [
+  "mcp>=1.6.0",
+]
 
 [project.scripts]
 agentshield = "agentshield.cli.main:app"
+agentshield-mcp = "agentshield.mcp_server:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/agentshield", "benchmark"]

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agentshield": {
+      "command": "agentshield-mcp",
+      "args": []
+    }
+  }
+}
